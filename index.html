@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FitOps — Tu coaches. FitOps gère le reste.</title>
+    <meta name="description" content="Le back-office des coachs : clients, programmes, nutrition, check-ins, messages et paiements dans un seul espace, sur le web et sur mobile." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="FitOps — Tu coaches. FitOps gère le reste." />
+    <meta property="og:description" content="Le système d’exploitation des coachs : athlètes, programmes, check-ins, messages et paiements dans un seul espace, sur le web et sur mobile." />
+    <meta name="theme-color" content="#E4EAE6" />
+    <link rel="icon" type="image/svg+xml" href="/brand/mark-green.svg" />
+    <script>
+      // Set the theme before first paint to avoid a flash.
+      (function () {
+        try {
+          var t = localStorage.getItem('fitops-theme');
+          if (t !== 'light' && t !== 'dark') {
+            t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          }
+          document.documentElement.setAttribute('data-theme', t);
+          // Visual style: 'studio' (default, light editorial), 'bento' or 'classic'.
+          // Switch with ?style=bento|classic|studio. Add ?compare=1 to show a style switcher.
+          var q = new URLSearchParams(location.search).get('style');
+          if (q === 'classic' || q === 'bento' || q === 'studio') localStorage.setItem('fitops-style', q);
+          var st = localStorage.getItem('fitops-style');
+          if (st !== 'classic' && st !== 'bento') st = 'studio';
+          document.documentElement.setAttribute('data-style', st === 'classic' ? 'classic' : 'bento');
+          document.documentElement.setAttribute('data-skin', st);
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
